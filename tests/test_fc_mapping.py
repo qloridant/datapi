@@ -15,7 +15,7 @@ def test_extract_mappings_reads_the_source_keywords_on_properties():
     mappings = extract_mappings(manifest["input_schema"])
     assert mappings == {
         "data.date_naissance": {"keyword": "franceconnect", "mapping": "$default.birthdate"},
-        "data.address": {"keyword": "franceconnect", "mapping": "$default.address"},
+        "data.address.code_postal_ville": {"keyword": "apiparticulier", "mapping": "data.adresse.code_postal_ville"},
         "data.quotient_familial": {"keyword": "apiparticulier", "mapping": "$default.quotient_familial"},
     }
 
@@ -52,7 +52,7 @@ def test_generate_input_payload_prefills_mapped_fields_from_fc_claims():
     assert payload["data"]["date_naissance"] == "2007-06-15"
     # claim absente -> pas de prefill, champ remonte comme manquant
     assert "address" not in payload["data"]
-    assert "data.address" in [f["path"] for f in missing]
+    assert "data.address.code_postal_ville" in [f["path"] for f in missing]
 
 
 def test_get_field_metadata_covers_data_and_context_with_defaults():
