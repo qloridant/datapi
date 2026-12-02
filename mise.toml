@@ -12,6 +12,8 @@ SESSION_COOKIE_SECURE="false"
 
 [tools]
 python = "3.13"
+node = "24"
+pnpm = "12"
 
 [tasks.install]
 description = "Installe l'environnement Python et les dépendances du projet"
@@ -24,3 +26,25 @@ run = "uv run --no-sync uvicorn api.server:app --reload --host 127.0.0.1 --port 
 [tasks.start-docker]
 description = "Démarre la stack complète via Docker Compose (API + auth)"
 run = "docker compose up --build"
+
+[tasks."front:records"]
+description = "Écrit dans front/.records les fiches du registre publié"
+run = "REGISTRY_URL=\"$(uv run --no-sync python -c 'from catalog.registry_records import REGISTRY_URL; print(REGISTRY_URL)')\" node front/scripts/fetch-records.mjs"
+
+[tasks."front:install"]
+description = "Installe les dépendances du front"
+depends = ["front:records"]
+dir = "front"
+run = "pnpm install --frozen-lockfile"
+
+[tasks."front:generate"]
+description = "Génère le site du front dans front/.output/public"
+depends = ["front:install"]
+dir = "front"
+run = "pnpm run generate"
+
+[tasks."front:check"]
+description = "Vérifie le front : lint, types, tests et génération du site"
+depends = ["front:install"]
+dir = "front"
+run = ["pnpm run lint", "pnpm run typecheck", "pnpm run test", "pnpm run generate"]
