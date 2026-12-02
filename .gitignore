@@ -19,3 +19,4 @@ front/.nuxt
 front/.output
 front/.records
 front/dist
+front/test-results

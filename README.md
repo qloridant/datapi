@@ -14,6 +14,18 @@ Tests unitaires (`tests/`, adapters + catalogue, sans serveur HTTP) :
 uv run pytest
 ```
 
+## Le front
+
+L'API sert un site généré par le projet Nuxt du dossier `front/`, qui étend le site DSFR du registre ([algos.data.gouv.fr](https://github.com/datagouv/algos.data.gouv.fr)). Ce site affiche le catalogue et les fiches du registre publié, et les pages du parcours usager : `/user/login` (connexion par FranceConnect), `/user/algorithms` (données de l'usager et algorithmes) et `/user/execute/<identifiant>` (exécution avec les données récupérées, jusqu'à la démarche préremplie).
+
+```sh
+mise run front:generate   # écrit front/.output/public, que l'API sert
+mise run front:check      # lint, types, tests et génération
+mise run front:e2e        # pages servies par l'API, dans un navigateur
+```
+
+Sans site généré, les trois pages du parcours usager répondent 503. `FRONT_DIR` désigne un autre dossier pour le site.
+
 ## Appeler une API enregistrée
 
 Toutes les routes du catalogue exigent un header `Authorization: Bearer <AUTH_TOKEN>` (voir `require_auth` dans `api/server.py`). Séquence typique : enregistrement d'un manifeste, puis exécution de l'algorithme qu'il décrit.

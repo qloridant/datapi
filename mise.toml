@@ -48,3 +48,9 @@ description = "Vérifie le front : lint, types, tests et génération du site"
 depends = ["front:install"]
 dir = "front"
 run = ["pnpm run lint", "pnpm run typecheck", "pnpm run test", "pnpm run generate"]
+
+[tasks."front:e2e"]
+description = "Teste dans un navigateur les pages du front servies par l'API"
+depends = ["front:generate"]
+dir = "front"
+run = ["pnpm exec playwright install chromium", "pnpm exec playwright test"]
