@@ -623,8 +623,11 @@ def get_user_manifest(
         field_path = field["path"]
         field["consented"] = user_consent.get(field_path, False)
     
+    summary = describe(manifest, REGISTRY_RECORDS)
     return {
         "status": "ok",
+        "title": summary["title"],
+        "description": summary["description"],
         "manifest": manifest,
         "field_metadata": field_metadata,
         "consent": user_consent
