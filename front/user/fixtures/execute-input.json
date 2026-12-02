@@ -1,0 +1,13 @@
+{
+  "data": {
+    "date_naissance": "2009-05-02",
+    "address": {
+      "code_postal_ville": "75002 PARIS"
+    },
+    "quotient_familial": 2550
+  },
+  "context": {
+    "date_evaluation": "2025-06-16T00:00:00",
+    "date_decret_v3": "2025-02-27T00:00:00"
+  }
+}
