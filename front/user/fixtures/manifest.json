@@ -1,5 +1,7 @@
 {
   "status": "ok",
+  "title": "Pass Culture — Statut d'éligibilité",
+  "description": "Statut d'éligibilité au pass Culture par âge.",
   "manifest": {
     "id": "pass_culture",
     "version": "1.0.0",

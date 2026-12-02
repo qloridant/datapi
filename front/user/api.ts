@@ -29,14 +29,14 @@ export interface FieldMetadata {
 }
 
 export interface Manifest {
-  'id': string
-  'dct:title'?: string
-  'description'?: string
-  'input_schema': JsonSchemaObject
-  'output_schema'?: JsonSchemaObject
+  id: string
+  input_schema: JsonSchemaObject
+  output_schema?: JsonSchemaObject
 }
 
 export interface AlgorithmDetail {
+  title: string
+  description: string
   manifest: Manifest
   field_metadata: FieldMetadata[]
 }

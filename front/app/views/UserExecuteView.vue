@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Manifest } from '~~/user/api'
+import type { AlgorithmDetail } from '~~/user/api'
 import type { UserForm } from '~~/user/fields'
 import type { Demarche } from '~~/user/result'
 import type { CalculationResult } from '#layers/web/calculation/results'
@@ -15,11 +15,11 @@ import { presentResults } from '#layers/web/calculation/results'
 
 const identifier = String(useRoute().params.manifest)
 
-const manifest = ref<Manifest | null>(null)
+const algorithm = ref<AlgorithmDetail | null>(null)
 const form = ref<UserForm | null>(null)
 const loadError = ref<string | null>(null)
 
-const title = computed(() => manifest.value?.['dct:title'] ?? identifier)
+const title = computed(() => algorithm.value?.title ?? identifier)
 const breadcrumb = computed<UiBreadcrumbProps>(() => ({
   links: [
     { label: 'Mes algorithmes', to: routes.userAlgorithms },
@@ -32,7 +32,7 @@ useHead({ title })
 onMounted(async () => {
   try {
     const detail = await fetchAlgorithm(identifier)
-    manifest.value = detail.manifest
+    algorithm.value = detail
     form.value = toUserForm(detail.manifest.input_schema, detail.field_metadata)
   }
   catch (error) {
@@ -62,7 +62,7 @@ async function execute(answers: Record<string, unknown>) {
       return
     }
     mainValue.value = presentMainValue(execution.output)
-    results.value = presentResults(manifest.value?.output_schema, execution.output)
+    results.value = presentResults(algorithm.value?.manifest.output_schema, execution.output)
     demarche.value = toDemarche(execution.output)
     answer.value = JSON.stringify(execution.output, null, 2)
   }
@@ -83,7 +83,7 @@ async function execute(answers: Record<string, unknown>) {
   <article>
     <UiPageHeader
       :title="title"
-      :lead="manifest?.description"
+      :lead="algorithm?.description"
       :breadcrumb="breadcrumb"
     />
     <UiPageBody>
