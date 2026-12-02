@@ -1,3 +1,5 @@
+import { routes } from '../routes'
+
 export type Source = 'franceconnect' | 'apiparticulier'
 
 export interface JsonSchemaObject {
@@ -50,8 +52,6 @@ export interface Execution {
   error?: string
 }
 
-const LOGIN_PATH = '/user/login'
-
 export class SessionRequired extends Error {}
 
 export class ApiError extends Error {
@@ -66,7 +66,7 @@ export class ApiError extends Error {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, init)
   if (response.status === 401) {
-    window.location.assign(LOGIN_PATH)
+    window.location.assign(routes.userLogin)
     throw new SessionRequired()
   }
   const body = await response.json().catch(() => ({})) as { detail?: unknown }
