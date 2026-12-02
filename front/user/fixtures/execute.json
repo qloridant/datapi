@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "output": {
+    "value": "free",
+    "algo_id": "pass-culture.statut-eligibilite.v1",
+    "regulation": {
+      "@id": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043518870",
+      "dct:title": "Décret n° 2021-628 du 20 mai 2021",
+      "dct:coverage": "Fenêtre d'éligibilité 15-19 ans, statuts underage/age18"
+    },
+    "inputs_snapshot": {
+      "date_naissance": "2009-05-02",
+      "address": {
+        "code_postal_ville": "75002 PARIS"
+      },
+      "quotient_familial": 2550
+    },
+    "metadata": {
+      "age": 16,
+      "is_underage": false,
+      "is_18_or_above": false,
+      "demarche_prefill": {
+        "demarche_id": "162223",
+        "prefill_body": {
+          "champ_Q2hhbXAtNzI0NzcyNg": "2009-05-02",
+          "champ_Q2hhbXAtNzI0NzczMQ": "75"
+        }
+      },
+      "redirect_url": "https://demarche.numerique.gouv.fr/commencer/009cbfb4-f492-47d5-932f-2a437bdca3b6?test=true"
+    }
+  },
+  "provenance": {
+    "adapter": "python_adapter_v0.1"
+  }
+}
