@@ -1,0 +1,12 @@
+# The site of the registry names its dependencies by version, which pnpm would look up on the npm registry
+overrides:
+  '@datagouv/algos-web': https://github.com/datagouv/algos.data.gouv.fr/releases/download/v0.0.3/datagouv-algos-web-0.0.3.tgz
+  '@datagouv/algos-core': https://github.com/datagouv/algos.data.gouv.fr/releases/download/v0.0.3/datagouv-algos-core-0.0.3.tgz
+
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+  '@gouvfr/dsfr': true
+
+# pnpm 12 refuses a dependency of a dependency that an address designates, which the site of the registry has
+blockExoticSubdeps: false
