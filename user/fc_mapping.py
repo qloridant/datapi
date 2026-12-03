@@ -583,7 +583,7 @@ class FCMappingEngine:
                     "type": prop.get("type", "unknown"),
                     "default": default,
                     "mapping": mapping_config,
-                    "group": prefix or path,
+                    "group": path.split(".")[0],
                 })
 
         _walk(input_schema, "", input_schema.get("required") or [])
