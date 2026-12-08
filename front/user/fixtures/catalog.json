@@ -1,0 +1,19 @@
+{
+  "status": "ok",
+  "algorithms": [
+    {
+      "id": "pass_culture",
+      "title": "Pass Culture — Statut d'éligibilité",
+      "description": "Statut d'éligibilité au pass Culture par âge.",
+      "org": "local.examples",
+      "version": "1.0.0",
+      "tags": [
+        "example",
+        "python",
+        "regalgo"
+      ],
+      "has_fc_mapping": true,
+      "consent_given": false
+    }
+  ]
+}
