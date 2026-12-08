@@ -724,7 +724,8 @@ async def user_execute(
     )
     
     # Merge with user-provided data
-    # User data takes precedence over FC data
+    # A value recovered from France Connect or API Particulier takes precedence
+    # over the one the browser sends: the user does not edit recovered data.
     def deep_merge(base: Dict, override: Dict) -> Dict:
         """Deep merge two dictionaries, with override taking precedence."""
         result = dict(base)
@@ -735,7 +736,7 @@ async def user_execute(
                 result[key] = value
         return result
     
-    final_input = deep_merge(input_payload, user_input)
+    final_input = deep_merge(user_input, input_payload)
     
     # Validate against input schema
     try:
