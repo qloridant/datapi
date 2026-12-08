@@ -1,0 +1,2 @@
+# The image serves the API alone: the front is generated outside of it
+front/

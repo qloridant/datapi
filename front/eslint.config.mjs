@@ -67,6 +67,8 @@ export default antfu(
   },
   {
     files: ['app/**'],
+    // the DSFR has no code block: this component styles its own with the tokens of the DSFR
+    ignores: ['app/components/CodeBlock.vue'],
     rules: {
       'vue/no-restricted-block': [
         'error',

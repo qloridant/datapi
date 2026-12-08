@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 from fastapi import FastAPI, HTTPException, Header, Request, Depends, Response, Query
-from fastapi.responses import JSONResponse, RedirectResponse, HTMLResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from jsonschema import validate, ValidationError
@@ -35,10 +35,8 @@ STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
 app.mount("/admin", StaticFiles(directory=STATIC_DIR, html=True), name="admin")
 app.mount("/static", StaticFiles(directory=STATIC_DIR, html=True), name="static")
 
-# Mount user static files
-USER_STATIC_DIR = os.path.join(os.path.dirname(__file__), "static", "user")
-if os.path.exists(USER_STATIC_DIR):
-    app.mount("/user/static", StaticFiles(directory=USER_STATIC_DIR, html=True), name="user_static")
+# The site that `mise run front:generate` writes: the catalogue of the registry and the user pages
+FRONT_DIR = os.getenv("FRONT_DIR", os.path.join(os.path.dirname(__file__), "..", "front", ".output", "public"))
 
 # Adapter registry: dispatch execution based on manifest.runtime.language.
 ADAPTERS = {
@@ -625,8 +623,11 @@ def get_user_manifest(
         field_path = field["path"]
         field["consented"] = user_consent.get(field_path, False)
     
+    summary = describe(manifest, REGISTRY_RECORDS)
     return {
         "status": "ok",
+        "title": summary["title"],
+        "description": summary["description"],
         "manifest": manifest,
         "field_metadata": field_metadata,
         "consent": user_consent
@@ -842,39 +843,39 @@ async def user_demarche_prefill(
 
 
 # ============================================================================
-# USER PAGES (HTML)
+# USER PAGES AND SITE OF THE FRONT
 # ============================================================================
+
+def front_page() -> FileResponse:
+    """The page of the generated front that renders a user route in the browser.
+
+    The session protects the data routes: a page without session reads a 401
+    from them and goes to the login page.
+    """
+    page = os.path.join(FRONT_DIR, "200.html")
+    if not os.path.isfile(page):
+        raise HTTPException(status_code=503, detail="The front is not generated: run `mise run front:generate`.")
+    return FileResponse(page, media_type="text/html")
+
 
 @app.get("/user/login")
 def user_login_page():
-    """Serve the France Connect login page."""
-    return HTMLResponse(content=open(
-        os.path.join(USER_STATIC_DIR, "login.html"), "r"
-    ).read())
+    return front_page()
 
 
 @app.get("/user/algorithms")
-def user_algorithms_page(session: Dict[str, Any] = Depends(require_user_session)):
-    """Serve the 'Mes algorithmes publics' page."""
-    return HTMLResponse(content=open(
-        os.path.join(USER_STATIC_DIR, "algorithms.html"), "r"
-    ).read())
+def user_algorithms_page():
+    return front_page()
 
 
 @app.get("/user/execute/{manifest_id}")
-def user_execute_page(
-    manifest_id: str,
-    session: Dict[str, Any] = Depends(require_user_session)
-):
-    """Serve the algorithm execution page."""
-    # Verify manifest exists
-    manifest = MANIFEST_STORE.get(manifest_id)
-    if not manifest:
-        raise HTTPException(status_code=404, detail="Algorithm not found")
-    
-    return HTMLResponse(content=open(
-        os.path.join(USER_STATIC_DIR, "execute.html"), "r"
-    ).read())
+def user_execute_page(manifest_id: str):
+    return front_page()
+
+
+# Declared last: a mount at the root answers every path that no route above takes.
+if os.path.isdir(FRONT_DIR):
+    app.mount("/", StaticFiles(directory=FRONT_DIR, html=True), name="front")
 
 
 if __name__ == "__main__":

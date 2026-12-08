@@ -35,3 +35,4 @@ jobs:
           sha256: 5d362ecc578dc7c146679b841dda949d6472cbf86ff5635db7afdca1b6b3fd87
       - run: uv sync --locked
       - run: mise run front:check
+      - run: mise run front:e2e
