@@ -8,16 +8,16 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "authlib==1.2.0",
+    "authlib==1.9.1",
     "fastapi[all]==0.141.1",
     "jsonschema==4.26.0",
     "psycopg2-binary==2.9.12",
     "pydantic==2.9.0",
     "pass-culture-rules",
     "pyyaml==6.0.2",
-    "python-dotenv==1.0.0",
+    "python-dotenv==1.2.2",
     "regalgo==0.0.3",
-    "requests==2.32.0",
+    "requests==2.33.0",
     "sqlalchemy==2.0.52",
     "uvicorn[standard]==0.22.0",
     "regalgo-civique-droit-vote",
