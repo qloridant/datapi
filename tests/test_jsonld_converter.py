@@ -1,5 +1,5 @@
 """Tests for catalog/jsonld_converter.py, using the real metadata.jsonld
-Prest'Agri published for regles.data.gouv.fr (2 services under an aggregator:
+Prest'Agri published for algos.data.gouv.fr (2 services under an aggregator:
 quotient-familial and aide-scolarite) as the fixture -- the same file used to
 produce examples/prestagri/manifest.json's package form.
 """

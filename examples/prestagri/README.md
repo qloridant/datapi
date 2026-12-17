@@ -35,7 +35,7 @@ compiled on the fly by the API.
 (see `catalog/manifest.schema.json` and `docs/INTEGRATION.md`). Prest'Agri's
 real
 [`metadata.jsonld`](https://github.com/betagouv/prestagri) registered on
-[regles.data.gouv.fr](https://github.com/datagouv/regles.data.gouv.fr)
+[algos.data.gouv.fr](https://github.com/datagouv/algos.data.gouv.fr)
 describes both a quotient-familial and an aide-scolarite service under one
 aggregator; only the latter is vendored/registered here so far:
 
