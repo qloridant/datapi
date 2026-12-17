@@ -1,2 +1,8 @@
 # The image serves the API alone: the front is generated outside of it
 front/
+.git/
+.venv/
+.pytest_cache/
+**/__pycache__/
+docs/
+tests/
