@@ -3,7 +3,7 @@
 A Catala program is compiled ahead of time (`catala python` or `clerk build`)
 into a Python module that exposes, for each scope, an input structure, an
 output structure and a function `scope(input) -> output`. The engine of the
-registry, `engine-catala` (https://github.com/datagouv/regles.data.gouv.fr,
+registry, `engine-catala` (https://github.com/datagouv/algos.data.gouv.fr,
 folder `engines/catala`), loads that compiled module, converts JSON inputs
 and outputs, and infers the input and output schemas of a scope. This adapter
 translates between Datapi's manifest and that engine.

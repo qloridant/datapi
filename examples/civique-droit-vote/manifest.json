@@ -1,6 +1,6 @@
 {
   "id": "civique-droit-vote",
-  "record": "https://regles.data.gouv.fr/regles/ministere-interieur/civique-droit-vote",
+  "record": "https://algos.data.gouv.fr/regles/ministere-interieur/civique-droit-vote",
   "public": true,
   "runtime": {
     "language": "python",

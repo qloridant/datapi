@@ -7,7 +7,7 @@ REGISTRY_URL = os.environ.get("REGISTRY_URL", "https://datagouv.github.io/algos.
 
 
 def load_registry_records(url: str = REGISTRY_URL) -> Dict[str, Dict[str, Any]]:
-    """Read the records published by regles.data.gouv.fr, keyed by record id."""
+    """Read the records published by algos.data.gouv.fr, keyed by record id."""
     with urllib.request.urlopen(url, timeout=10) as response:
         registry = json.load(response)
     return {record["@id"]: record for record in registry["records"]}

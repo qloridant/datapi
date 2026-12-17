@@ -106,7 +106,7 @@ service.
 Trois champs optionnels, au niveau algorithme, reprennent directement les
 clés du [CPSV-AP](https://semiceu.github.io/CPSV-AP/releases/2.2.1/) utilisé
 par le catalogue national
-[regles.data.gouv.fr](https://github.com/datagouv/regles.data.gouv.fr)
+[algos.data.gouv.fr](https://github.com/datagouv/algos.data.gouv.fr)
 plutôt que d'inventer un vocabulaire Datapi à faire correspondre ensuite :
 
 | Champ | Rôle |
@@ -126,7 +126,7 @@ propriété plutôt que dans une structure séparée ; c'est ce que
 `manifest_to_jsonld` (ci-dessous) lit pour peupler `cv:hasInput`/
 `cpsv:produces`.
 
-### Migrer une entrée regles.data.gouv.fr existante
+### Migrer une entrée algos.data.gouv.fr existante
 
 Si un service est déjà décrit par un `metadata.jsonld` CPSV-AP écrit à la
 main, `catalog.jsonld_converter.import_jsonld_into_manifest(manifest,
@@ -139,7 +139,7 @@ from catalog.jsonld_converter import import_jsonld_into_manifest
 import json
 
 manifest = json.load(open("mon_org/manifest.json"))
-jsonld_text = open("mon_org/metadata.jsonld").read()  # récupéré depuis regles.data.gouv.fr, pas committé
+jsonld_text = open("mon_org/metadata.jsonld").read()  # récupéré depuis algos.data.gouv.fr, pas committé
 
 manifest, warnings = import_jsonld_into_manifest(manifest, jsonld_text)
 for w in warnings:
@@ -171,7 +171,7 @@ n'ayant pas encore d'entrée `algorithms[]` correspondante, est ressorti dans
   profondeur) : chaque propriété dont le nom correspond à un `dct:identifier`
   de `cv:hasInput`/`cpsv:produces` reçoit son `title`/`description`.
 
-### Publier vers regles.data.gouv.fr
+### Publier vers algos.data.gouv.fr
 
 `catalog.jsonld_converter.manifest_to_jsonld(manifest)` fait l'inverse pour
 les champs modélisés : il génère un `metadata.jsonld` CPSV-AP à partir d'un
@@ -401,7 +401,7 @@ python` ou `clerk build`, voir le [guide
 Catala](https://book.catala-lang.org/en/1-0-getting_started.html)) est une
 étape de build, réalisée en amont et dont le résultat (le module Python
 généré) est ce qui est déployé / commité. `CatalaAdapter` appelle le paquet
-[`engine-catala`](https://github.com/datagouv/regles.data.gouv.fr/tree/main/engines/catala)
+[`engine-catala`](https://github.com/datagouv/algos.data.gouv.fr/tree/main/engines/catala)
 du registre, qui importe ce module déjà compilé et appelle la fonction de
 scope, comme `PythonAdapter` le fait pour du Python écrit à la main.
 
@@ -522,7 +522,7 @@ Une règle OpenFisca est un ensemble de variables d'un système socio-fiscal :
 celles qu'on calcule et celles qu'on saisit. Le paquet du pays (par exemple
 `openfisca-france`) est une dépendance de Datapi, à la version que cite la
 fiche du registre. `OpenfiscaAdapter` appelle le paquet
-[`engine-openfisca`](https://github.com/datagouv/regles.data.gouv.fr/tree/main/engines/openfisca)
+[`engine-openfisca`](https://github.com/datagouv/algos.data.gouv.fr/tree/main/engines/openfisca)
 du registre, qui calcule la règle pour une personne seule, chaque entité de
 groupe (famille, foyer fiscal, ménage) la contenant seule.
 
