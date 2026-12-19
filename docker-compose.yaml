@@ -1,23 +1,20 @@
-version: '3.8'
 services:
   api:
     build:
       context: .
       dockerfile: api/Dockerfile
     environment:
-      - DATABASE_URL=postgresql://datapi:datapi@postgres:5432/datapi
-      - AUTH_TOKEN=test-token
+      - AUTH_TOKEN=${AUTH_TOKEN:-test-token}
       - API_PARTICULIER_BASE_URL=${API_PARTICULIER_BASE_URL:-https://staging.particulier.api.gouv.fr}
       - FRANCECONNECT_CLIENT_ID=${FRANCECONNECT_CLIENT_ID:-}
       - FRANCECONNECT_CLIENT_SECRET=${FRANCECONNECT_CLIENT_SECRET:-}
       - FC_AUTHORIZATION_URL=${FC_AUTHORIZATION_URL:-https://fcp-low.sbx.dev-franceconnect.fr/api/v2/authorize}
       - FC_TOKEN_URL=${FC_TOKEN_URL:-https://fcp-low.sbx.dev-franceconnect.fr/api/v2/token}
-      - FC_USERINFO_URL=${FC_USERINFO_URL:-https://fcp-low.sbx.dev-franceconnect.fr/api/v2/userinfo}  
+      - FC_USERINFO_URL=${FC_USERINFO_URL:-https://fcp-low.sbx.dev-franceconnect.fr/api/v2/userinfo}
       - FC_REDIRECT_URI=${FC_REDIRECT_URI:-http://localhost:8000/user/auth/fc/callback}
       - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE:-false}
     ports:
       - "8000:8000"
-    # For development: mount static files for live reload
     volumes:
       - ./api/static:/app/api/static:ro
       - ./user:/app/user:ro
@@ -27,8 +24,14 @@ services:
     build:
       context: .
       dockerfile: api/Dockerfile
-    command: ["uv", "run", "--no-sync", "uvicorn", "auth.server:app", "--host", "0.0.0.0", "--port", "9000"]
+    command: ["uvicorn", "auth.server:app", "--host", "0.0.0.0", "--port", "9000"]
     environment:
-      - AUTH_TOKEN=test-token
+      - AUTH_TOKEN=${AUTH_TOKEN:-test-token}
     ports:
       - "9000:9000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/openapi.json', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
