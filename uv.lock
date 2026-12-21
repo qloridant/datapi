@@ -370,7 +370,7 @@ dev = [
 requires-dist = [
     { name = "authlib", specifier = "==1.2.0" },
     { name = "engine-catala", git = "https://github.com/datagouv/algos.data.gouv.fr?subdirectory=engines%2Fcatala&rev=650ba3b9c39cb74970d7938e30d075bbfdfede52" },
-    { name = "engine-openfisca", git = "https://github.com/datagouv/regles.data.gouv.fr?subdirectory=engines%2Fopenfisca&rev=51438717d3681afba76395c072c20c489bb522f2" },
+    { name = "engine-openfisca", git = "https://github.com/datagouv/algos.data.gouv.fr?subdirectory=engines%2Fopenfisca&rev=51438717d3681afba76395c072c20c489bb522f2" },
     { name = "fastapi", extras = ["all"], specifier = "==0.141.1" },
     { name = "jsonschema", specifier = "==4.26.0" },
     { name = "openfisca-france", specifier = "==175.1.4" },
@@ -435,7 +435,7 @@ source = { git = "https://github.com/datagouv/algos.data.gouv.fr?subdirectory=en
 [[package]]
 name = "engine-openfisca"
 version = "0.1.0"
-source = { git = "https://github.com/datagouv/regles.data.gouv.fr?subdirectory=engines%2Fopenfisca&rev=51438717d3681afba76395c072c20c489bb522f2#51438717d3681afba76395c072c20c489bb522f2" }
+source = { git = "https://github.com/datagouv/algos.data.gouv.fr?subdirectory=engines%2Fopenfisca&rev=51438717d3681afba76395c072c20c489bb522f2#51438717d3681afba76395c072c20c489bb522f2" }
 dependencies = [
     { name = "openfisca-core" },
 ]

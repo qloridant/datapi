@@ -42,7 +42,7 @@ regalgo = { index = "testpypi" }
 pass-culture-rules = { path = "examples/pass-culture-package", editable = true }
 regalgo-civique-droit-vote = { git = "https://github.com/qloridant/regalgo-civique-droit-vote", rev = "13d9f80ca21d47f55aef9710e6288e94ea10ccc6" }
 engine-catala = { git = "https://github.com/datagouv/algos.data.gouv.fr", subdirectory = "engines/catala", rev = "650ba3b9c39cb74970d7938e30d075bbfdfede52" }
-engine-openfisca = { git = "https://github.com/datagouv/regles.data.gouv.fr", subdirectory = "engines/openfisca", rev = "51438717d3681afba76395c072c20c489bb522f2" }
+engine-openfisca = { git = "https://github.com/datagouv/algos.data.gouv.fr", subdirectory = "engines/openfisca", rev = "51438717d3681afba76395c072c20c489bb522f2" }
 
 [regalgo]
 

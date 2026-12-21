@@ -1,6 +1,6 @@
 {
   "id": "openfisca-france-pass-culture",
-  "record": "https://regles.data.gouv.fr/regles/ministere-culture/openfisca-france-pass-culture",
+  "record": "https://algos.data.gouv.fr/regles/ministere-culture/openfisca-france-pass-culture",
   "public": true,
   "runtime": {
     "language": "openfisca",
