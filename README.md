@@ -1,6 +1,6 @@
 # General
 
-Provide an API for algorithm registered in [regles.data.gouv.fr](www.regles.data.gouv.fr)
+Provide an API for algorithm registered in [algos.data.gouv.fr](https://algos.data.gouv.fr)
 
 This repository contains a POC scaffold for a centralized algorithm catalog and execution API (FastAPI + RQ). See `docker-compose.yaml` to run a local stack and `examples/python` for a sample algorithm and manifest.
 

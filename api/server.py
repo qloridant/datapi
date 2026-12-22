@@ -48,7 +48,7 @@ ADAPTERS = {
 # Simple in-memory manifest store for POC (replace with Postgres for prod)
 MANIFEST_STORE = {}
 
-# Records of regles.data.gouv.fr, which describe the algorithms whose manifest names a `record`
+# Records of algos.data.gouv.fr, which describe the algorithms whose manifest names a `record`
 try:
     REGISTRY_RECORDS = load_registry_records()
 except OSError:

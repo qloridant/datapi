@@ -1,6 +1,6 @@
 """Adapter for rules written with OpenFisca (https://openfisca.org/).
 
-The engine of the registry, `engine-openfisca` (https://github.com/datagouv/regles.data.gouv.fr,
+The engine of the registry, `engine-openfisca` (https://github.com/datagouv/algos.data.gouv.fr,
 folder `engines/openfisca`), reads the variables of the tax and benefit system, infers the input
 and output schemas of a rule, and computes it for one person. This adapter translates between
 Datapi's manifest and that engine. The country package, such as `openfisca-france`, is a

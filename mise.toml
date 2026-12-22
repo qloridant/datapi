@@ -1,8 +1,7 @@
 [env]
-DATABASE_URL="postgresql://datapi:datapi@postgres:5432/datapi"
 AUTH_TOKEN="test-token"
-FRANCECONNECT_CLIENT_ID="${FRANCECONNECT_CLIENT_ID}"
-FRANCECONNECT_CLIENT_SECRET="${FRANCECONNECT_CLIENT_SECRET}"
+FRANCECONNECT_CLIENT_ID="${FRANCECONNECT_CLIENT_ID:-}"
+FRANCECONNECT_CLIENT_SECRET="${FRANCECONNECT_CLIENT_SECRET:-}"
 FC_AUTHORIZATION_URL="https://fcp-low.sbx.dev-franceconnect.fr/api/v2/authorize"
 FC_TOKEN_URL="https://fcp-low.sbx.dev-franceconnect.fr/api/v2/token"
 FC_USERINFO_URL="https://fcp-low.sbx.dev-franceconnect.fr/api/v2/userinfo"  
