@@ -25,6 +25,10 @@ Requires the [Catala toolchain](https://book.catala-lang.org/en/1-0-getting_star
 
 `generated/` has no extra pip dependencies beyond the standard library.
 
+Its modules import each other as a package. In `catala_runtime.py`, keep the
+`dates.` prefix of the original and write `import dates` as
+`from . import dates`: the runtime and `dates` each define a class `Date`.
+
 ## Try it
 
 ```sh

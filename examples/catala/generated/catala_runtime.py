@@ -12,7 +12,7 @@ from __future__ import annotations # 'ClsType' ~> ClsType annotations
 
 import math
 from fractions import Fraction
-from .dates import *
+from . import dates
 from typing import NewType, List, Generic, Callable, Tuple, TypeVar, Iterable, Union, Any, overload, override, ClassVar
 from functools import reduce
 from enum import Enum, StrEnum, nonmember, auto
@@ -606,29 +606,29 @@ class Money(Value, int): #type:ignore[misc]
 class Date(Value):
     __slots__ = ( 'value' )
 
-    value: Date
+    value: dates.Date
 
-    def __new__(cls, value: Union [Tuple[int, int, int], Date, int], *args, pos: SourcePosition | None = None) -> Date:
+    def __new__(cls, value: Union [Tuple[int, int, int], dates.Date, int], *args, pos: SourcePosition | None = None) -> Date:
         if isinstance(value, Date):
             return value
-        if isinstance(value, Date):
+        if isinstance(value, dates.Date):
             return super().__new__(cls, value=value)
         if isinstance(value, int):
             (y, m, d) = (value, args[0], args[1])
         else:
             (y, m, d) = (value[0], value[1], value[2])
         try:
-            return super().__new__(cls, value=Date(year=int(y), month=int(m), day=int(d)))
-        except InvalidDate:
+            return super().__new__(cls, value=dates.Date(year=int(y), month=int(m), day=int(d)))
+        except dates.InvalidDate:
             raise DateError(pos, "|%04d-%02d-%02d| is not a valid date" %
                             (y, m, d))
 
     def __eq__(self, other: object, pos: SourcePosition | None = None) -> Bool: #type:ignore[override]
         return Bool(isinstance(other, Date) and self.value == other.value)
 
-    def __add__(self, other: Duration, round: DateRounding = DateRounding.AbortOnRound,  pos: SourcePosition | None = None) -> Date:
+    def __add__(self, other: Duration, round: dates.DateRounding = dates.DateRounding.AbortOnRound,  pos: SourcePosition | None = None) -> Date:
         try: return Date(self.value.__add__(other.value, round))
-        except AmbiguousComputation: raise DateError(pos, note = "ambiguous date computation with no rounding mode specified")
+        except dates.AmbiguousComputation: raise DateError(pos, note = "ambiguous date computation with no rounding mode specified")
 
     def compare(self, other: object, pos: SourcePosition | None = None) -> int:
         if not isinstance(other, Date):
@@ -641,18 +641,18 @@ class Date(Value):
     def __sub__(self, other: Date) -> Duration: ...
 
     @overload
-    def __sub__(self, other: Duration, round: DateRounding = DateRounding.AbortOnRound, pos: SourcePosition | None = None) -> Date: ...
+    def __sub__(self, other: Duration, round: dates.DateRounding = dates.DateRounding.AbortOnRound, pos: SourcePosition | None = None) -> Date: ...
 
     def __sub__(self, \
                 other: Union[Date, Duration], \
-                round: DateRounding = DateRounding.AbortOnRound, \
+                round: dates.DateRounding = dates.DateRounding.AbortOnRound, \
                 pos: SourcePosition | None = None) -> Union[Duration, Date]:
         if isinstance(other, Date):
             return Duration(self.value - other.value)
         elif isinstance(other, Duration):
             try:
                 return Date(self.value.__add__(-other.value, round))
-            except AmbiguousComputation:
+            except dates.AmbiguousComputation:
                 raise DateError(pos, note = "ambiguous date computation with no rounding mode specified")
         else:
             raise Exception("Substracting date and invalid obj")
@@ -670,17 +670,17 @@ class Date(Value):
 class Duration(Value):
     __slots__ = ( 'value' )
 
-    value: Period
+    value: dates.Period
 
-    def __new__(cls, value: Union [Duration, Tuple[int, int, int], Period, int], *args) -> Duration:
+    def __new__(cls, value: Union [Duration, Tuple[int, int, int], dates.Period, int], *args) -> Duration:
         if isinstance(value, Duration):
             return value
-        if isinstance(value, Period):
+        if isinstance(value, dates.Period):
             p = value
         elif isinstance(value, int):
-            p = Period(years=value, months=args[0], days=args[1])
+            p = dates.Period(years=value, months=args[0], days=args[1])
         else:
-            p = Period(years=value[0], months=value[1], days=value[2])
+            p = dates.Period(years=value[0], months=value[1], days=value[2])
         return super().__new__(cls, value=p)
 
     def __add__(self: Duration, rhs: Duration) -> Duration:

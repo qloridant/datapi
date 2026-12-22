@@ -1,6 +1,9 @@
+import importlib
 import json
 from adapters.catala_adapter import CatalaAdapter
 from pathlib import Path
+
+import pytest
 
 def test_validate_input_and_execute():
     adapter = CatalaAdapter()
@@ -103,3 +106,14 @@ def test_infer_manifest_schemas_handles_nested_structs_and_enums():
     assert set(membre) == {"revenu_fiscal_reference", "nombre_personnes"}
     out = CatalaAdapter().execute_sync(manifest, "run2", inferred["sample_inputs"], exec_opts={"timeout_seconds": 10})
     assert out["status"] == "success", out
+
+
+@pytest.mark.parametrize("package", ["examples.catala.generated", "examples.prestagri.generated"])
+def test_the_runtime_adds_a_duration_to_a_date(package):
+    runtime = importlib.import_module(f"{package}.catala_runtime")
+    date_library = importlib.import_module(f"{package}.Date_internal")
+    one_month = runtime.Duration((0, 1, 0))
+
+    assert runtime.Date((2026, 3, 15)) + one_month == runtime.Date((2026, 4, 15))
+    # January 31 plus one month has no exact date: the standard library of Catala rounds it
+    assert date_library.add_rounded_down(runtime.Date((2026, 1, 31)), one_month) == runtime.Date((2026, 2, 28))
