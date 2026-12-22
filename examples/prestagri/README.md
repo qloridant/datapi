@@ -20,11 +20,12 @@ compiled on the fly by the API.
   copied from `external_repositories/prestagri/catala/src`: the
   `aide_scolarite` module and the `commun` structures/quotient familial
   modules it imports.
-- `generated/` — the Python translation, copied as-is from
+- `generated/` — the Python translation, copied from
   `external_repositories/prestagri/backend/app/catala/generated` (produced
   there by the Catala compiler). This is what
   `examples/prestagri/metadata.json`'s
-  `entrypoint.target` points at.
+  `entrypoint.target` points at. In `catala_runtime.py`, the import of
+  `dates` and its `dates.` prefix follow `examples/catala/README.md`.
 - `clerk.toml` — project file for the `clerk` build tool, copied from the
   upstream `catala/` project, kept for reference on how `generated/` was
   produced upstream.
