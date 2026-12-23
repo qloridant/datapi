@@ -99,6 +99,13 @@ def extract_mappings(input_schema: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
     return mappings
 
 
+def is_refused(path: str, user_consent: Optional[Dict[str, bool]]) -> bool:
+    """Whether the user refuses to share this field, or an object that contains it."""
+    parts = path.split(".")
+    parents_and_field = (".".join(parts[:i + 1]) for i in range(len(parts)))
+    return any((user_consent or {}).get(name) is False for name in parents_and_field)
+
+
 class FCMappingEngine:
     """
     Engine for mapping France Connect claims to algorithm inputs.
@@ -427,7 +434,7 @@ class FCMappingEngine:
         1. Applies default mappings
         2. Applies algorithm-specific overrides
         3. Identifies missing required fields
-        4. Identifies fields requiring consent
+        4. Leaves out the fields that the user refuses to share
         
         Args:
             fc_claims: Raw France Connect claims from userinfo
@@ -438,7 +445,7 @@ class FCMappingEngine:
             Tuple of:
             - input_payload: Dict with pre-filled values from FC
             - missing_fields: List of field configs that are missing and required
-            - consent_fields: List of field configs that need consent
+            - consent_fields: List of field configs that the user refuses to share
         """
         input_payload: Dict[str, Any] = {}
         missing_fields: List[Dict[str, Any]] = []
@@ -459,23 +466,14 @@ class FCMappingEngine:
             input_schema = manifest.get("input_schema", {})
             field_schema = self._get_nested_schema(input_schema, input_path)
             
-            # Check consent
-            if user_consent is not None:
-                # Check if this field or any parent requires consent
-                path_parts = input_path.split(".")
-                for i in range(len(path_parts)):
-                    check_path = ".".join(path_parts[:i+1])
-                    if check_path in user_consent:
-                        if not user_consent[check_path]:
-                            # User hasn't consented to this field
-                            consent_fields.append({
-                                "path": input_path,
-                                "config": extended_config or {},
-                                "schema": field_schema or {},
-                                "label": extended_config.get("label", input_path) if extended_config else input_path
-                            })
-                            # Skip adding to payload
-                            break
+            if is_refused(input_path, user_consent):
+                consent_fields.append({
+                    "path": input_path,
+                    "config": extended_config or {},
+                    "schema": field_schema or {},
+                    "label": extended_config.get("label", input_path) if extended_config else input_path
+                })
+                continue
             
             # If we have a value, add it to the payload
             if value is not None:
@@ -507,7 +505,8 @@ class FCMappingEngine:
     def get_field_metadata(
         self,
         fc_claims: Dict[str, Any],
-        manifest: Dict[str, Any]
+        manifest: Dict[str, Any],
+        user_consent: Optional[Dict[str, bool]] = None
     ) -> List[Dict[str, Any]]:
         """
         Get metadata for every input field declared in the manifest's
@@ -515,18 +514,20 @@ class FCMappingEngine:
         parameters, manual fields).
 
         FC-mapped properties get their value from FC claims (None if the
-        claim is absent); unmapped properties get their JSON Schema
-        ``default`` if any. The list keeps the schema's declaration order,
-        and each field carries a ``group`` (top-level path segment, e.g.
-        "data" or "context") so the frontend can render them in separated
-        sections. Container objects (properties with sub-properties) are
-        recursed into, not emitted as fields themselves.
+        claim is absent or if the user refuses to share it); unmapped
+        properties get their JSON Schema ``default`` if any. The list keeps
+        the schema's declaration order, and each field carries a ``group``
+        (top-level path segment, e.g. "data" or "context") so the frontend
+        can render them in separated sections. Container objects (properties
+        with sub-properties) are recursed into, not emitted as fields
+        themselves.
 
         Useful for building the input form with pre-filled values and labels.
 
         Args:
             fc_claims: Raw France Connect claims
             manifest: The algorithm manifest
+            user_consent: Optional dict of user consent per field (field_path -> bool)
 
         Returns:
             List of field metadata dicts
@@ -557,6 +558,8 @@ class FCMappingEngine:
                     value, extended_config = self._get_mapping_value(
                         mapping_config, fc_claims, mapping_keyword
                     )
+                    if is_refused(path, user_consent):
+                        value = None
                     has_fc_value = value is not None
                     default = extended_config.get("default") if extended_config else None
                 else:

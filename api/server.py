@@ -603,8 +603,13 @@ def get_user_manifest(
         "apiparticulier": session.get("apiparticulier"),
     }
     
+    # Check user consent for this algorithm
+    user_id = session.get("user_id")
+    user_data = FC_USER_STORE.get(user_id, {})
+    user_consent = user_data.get("consent", {}).get(manifest_id, {})
+    
     # Get field metadata using the mapping engine
-    field_metadata = fc_mapping_engine.get_field_metadata(claims, manifest)
+    field_metadata = fc_mapping_engine.get_field_metadata(claims, manifest, user_consent)
     
     # Label API Particulier-mapped fields with the data provider (e.g. CNAF)
     apipart_provider = extract_apipart_provider(session.get("apiparticulier"))
@@ -612,11 +617,6 @@ def get_user_manifest(
         for field in field_metadata:
             if field.get("source") == "apiparticulier":
                 field["provider"] = apipart_provider
-    
-    # Check user consent for this algorithm
-    user_id = session.get("user_id")
-    user_data = FC_USER_STORE.get(user_id, {})
-    user_consent = user_data.get("consent", {}).get(manifest_id, {})
     
     # Add consent status to each field
     for field in field_metadata:
